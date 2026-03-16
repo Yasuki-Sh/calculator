@@ -132,11 +132,15 @@ fun MainScreen(modifier: Modifier) {
         }
         Row {
             Button(
-                onClick = { displayNumber += "00" }
+                onClick = {
+                    if( displayNumber != "" ) displayNumber += "00"
+                }
             ) {
                 Text("00")
             }
-            NumberButton(0) { displayNumber += "$it" }
+            NumberButton(0) {
+                if(displayNumber != "" ) displayNumber += "$it"
+            }
             Button(
                 onClick = { /* TODO */ }
             ) {
