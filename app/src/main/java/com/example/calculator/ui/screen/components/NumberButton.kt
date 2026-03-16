@@ -6,12 +6,12 @@ import androidx.compose.runtime.Composable
 
 @Composable
 fun NumberButton(
-    number: Int,
-    onClick: (Int) -> Unit,
+    number: String,
+    onClick: (String) -> Unit,
 ) {
     Button(
         onClick = { onClick(number) },
     ) {
-        Text("$number")
+        Text(number)
     }
 }

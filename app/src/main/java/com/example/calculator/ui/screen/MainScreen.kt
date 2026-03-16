@@ -83,9 +83,9 @@ fun MainScreen(modifier: Modifier) {
             }
         }
         Row {
-            NumberButton(7) { displayNumber += "$it" }
-            NumberButton(8) { displayNumber += "$it" }
-            NumberButton(9) { displayNumber += "$it" }
+            NumberButton("7") { displayNumber += it }
+            NumberButton("8") { displayNumber += it }
+            NumberButton("9") { displayNumber += it }
             Button(
                 onClick = {
                     if (displayNumber != "") {
@@ -99,9 +99,9 @@ fun MainScreen(modifier: Modifier) {
             }
         }
         Row {
-            NumberButton(4) { displayNumber += "$it" }
-            NumberButton(5) { displayNumber += "$it" }
-            NumberButton(6) { displayNumber += "$it" }
+            NumberButton("4") { displayNumber += it }
+            NumberButton("5") { displayNumber += it }
+            NumberButton("6") { displayNumber += it }
             Button(
                 onClick = {
                     if (displayNumber != "") {
@@ -115,9 +115,9 @@ fun MainScreen(modifier: Modifier) {
             }
         }
         Row {
-            NumberButton(1) { displayNumber += "$it" }
-            NumberButton(2) { displayNumber += "$it" }
-            NumberButton(3) { displayNumber += "$it" }
+            NumberButton("1") { displayNumber += it }
+            NumberButton("2") { displayNumber += it }
+            NumberButton("3") { displayNumber += it }
             Button(
                 onClick = {
                     if (displayNumber != "") {
@@ -131,15 +131,11 @@ fun MainScreen(modifier: Modifier) {
             }
         }
         Row {
-            Button(
-                onClick = {
-                    if( displayNumber != "" ) displayNumber += "00"
-                }
-            ) {
-                Text("00")
+            NumberButton("00") {
+                if( displayNumber != "" ) displayNumber += it
             }
-            NumberButton(0) {
-                if(displayNumber != "" ) displayNumber += "$it"
+            NumberButton("0") {
+                if(displayNumber != "" ) displayNumber += it
             }
             Button(
                 onClick = { /* TODO */ }
