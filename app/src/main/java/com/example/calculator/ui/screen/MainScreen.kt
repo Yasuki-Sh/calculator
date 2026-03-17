@@ -3,7 +3,6 @@ package com.example.calculator.ui.screen
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
@@ -25,23 +24,10 @@ fun MainScreen(modifier: Modifier) {
     var number2 by remember { mutableIntStateOf(0) }
     var mode by remember { mutableStateOf("") }
 
-    val debug = true
-
     Column(modifier = modifier) {
         Text("select mode: $mode")
-        if (debug) {
-            Column {
-                Row {
-                    Text("number1: $number1")
-                    Spacer(Modifier.padding(10.dp))
-                    Text("number2: $number2")
-                    Spacer(Modifier.padding(10.dp))
-                }
-                Row {
-                    Text("displayNumber: $displayNumber")
-                }
-            }
-        }
+        Debug(true, mode, number1, number2, displayNumber)
+
         val intDisplayNumber: Int = displayNumber.toIntOrNull() ?: 0
         Text(
             "$intDisplayNumber",
