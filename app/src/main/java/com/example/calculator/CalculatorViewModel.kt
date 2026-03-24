@@ -40,14 +40,13 @@ class CalculatorViewModel: ViewModel() {
 
     fun onEqualClick(number: Int) {
         val currentState = _uiState.value
+        val calculator = Calculator()
         if (currentState.state == InputState.InputNumber2) {
-            val newResult = when (currentState.arithmetic) {
-                Arithmetic.Add -> currentState.number1 + number
-                Arithmetic.Subtract -> currentState.number1 - number
-                Arithmetic.Multiply -> currentState.number1 * number
-                Arithmetic.Divide -> if (number != 0) currentState.number1 / number else 0
-                else -> 0
-            }
+            val newResult = calculator.calculate(
+                number1 = currentState.number1,
+                number2 = number,
+                arithmetic = currentState.arithmetic ?: return
+            )
             _uiState.value = currentState.copy(
                 result = newResult,
                 state = InputState.InputNumber1
