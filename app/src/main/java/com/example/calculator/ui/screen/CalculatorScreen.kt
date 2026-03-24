@@ -14,6 +14,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.calculator.Arithmetic
 import com.example.calculator.CalculatorViewModel
 import com.example.calculator.ui.screen.components.ArithmeticButton
 import com.example.calculator.ui.screen.components.NumberButton
@@ -52,7 +53,7 @@ fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
                 Text("%")
             }
             ArithmeticButton("÷", intDisplayNumber) {
-                viewModel.onArithmeticClick(intDisplayNumber, "÷")
+                viewModel.onArithmeticClick(intDisplayNumber, Arithmetic.Divide)
                 displayNumber = ""
                 }
             }
@@ -61,7 +62,7 @@ fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
             NumberButton("8") { displayNumber += it }
             NumberButton("9") { displayNumber += it }
             ArithmeticButton("×", intDisplayNumber) {
-                viewModel.onArithmeticClick(intDisplayNumber, "×")
+                viewModel.onArithmeticClick(intDisplayNumber, Arithmetic.Multiply)
                 displayNumber = ""
             }
         }
@@ -70,7 +71,7 @@ fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
             NumberButton("5") { displayNumber += it }
             NumberButton("6") { displayNumber += it }
             ArithmeticButton("-", intDisplayNumber) {
-                viewModel.onArithmeticClick(intDisplayNumber, "-")
+                viewModel.onArithmeticClick(intDisplayNumber, Arithmetic.Subtract)
                 displayNumber = ""
             }
         }
@@ -79,7 +80,7 @@ fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
             NumberButton("2") { displayNumber += it }
             NumberButton("3") { displayNumber += it }
             ArithmeticButton("+", intDisplayNumber) {
-                viewModel.onArithmeticClick(intDisplayNumber, "+")
+                viewModel.onArithmeticClick(intDisplayNumber,Arithmetic.Add)
                 displayNumber = ""
             }
         }

@@ -12,13 +12,13 @@ class CalculatorViewModel: ViewModel() {
         val currentState = _uiState.value
         _uiState.value = currentState.copy(
             state = InputState.InputNumber1,
-            arithmetic = "",
+            arithmetic = null,
             number1 = 0,
             result = 0,
         )
     }
 
-    fun onArithmeticClick(number: Int, arithmetic: String) {
+    fun onArithmeticClick(number: Int, arithmetic: Arithmetic) {
         val currentState = _uiState.value
         if (number != 0) {
             when (currentState.state) {
@@ -42,10 +42,10 @@ class CalculatorViewModel: ViewModel() {
         val currentState = _uiState.value
         if (currentState.state == InputState.InputNumber2) {
             val newResult = when (currentState.arithmetic) {
-                "+" -> currentState.number1 + number
-                "-" -> currentState.number1 - number
-                "×" -> currentState.number1 * number
-                "/" -> if (number != 0) currentState.number1 / number else 0
+                Arithmetic.Add -> currentState.number1 + number
+                Arithmetic.Subtract -> currentState.number1 - number
+                Arithmetic.Multiply -> currentState.number1 * number
+                Arithmetic.Divide -> if (number != 0) currentState.number1 / number else 0
                 else -> 0
             }
             _uiState.value = currentState.copy(
