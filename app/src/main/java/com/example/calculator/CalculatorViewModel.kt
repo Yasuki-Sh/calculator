@@ -14,6 +14,7 @@ class CalculatorViewModel: ViewModel() {
             state = InputState.InputNumber1,
             arithmetic = null,
             number1 = 0,
+            number2 = null,
             result = 0,
         )
     }
@@ -48,6 +49,7 @@ class CalculatorViewModel: ViewModel() {
                 arithmetic = currentState.arithmetic ?: return
             )
             _uiState.value = currentState.copy(
+                number2 = number,
                 result = newResult,
                 state = InputState.InputNumber1
             )
