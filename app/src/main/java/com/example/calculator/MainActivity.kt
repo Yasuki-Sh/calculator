@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import com.example.calculator.ui.screen.AppTopBar
-import com.example.calculator.ui.screen.MainScreen
+import com.example.calculator.ui.screen.CalculatorScreen
 import com.example.calculator.ui.theme.CalculatorTheme
 
 class MainActivity : ComponentActivity() {
@@ -20,7 +20,7 @@ class MainActivity : ComponentActivity() {
                 Scaffold(
                     topBar = { AppTopBar() },
                 ) { innerPadding ->
-                    MainScreen(modifier = Modifier.padding(innerPadding))
+                    CalculatorScreen(modifier = Modifier.padding(innerPadding), viewModel = CalculatorViewModel())
                 }
             }
         }

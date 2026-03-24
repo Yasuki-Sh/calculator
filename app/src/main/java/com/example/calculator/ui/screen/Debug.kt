@@ -1,31 +1,17 @@
 package com.example.calculator.ui.screen
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import com.example.calculator.CalculatorViewModel
 
 @Composable
-fun Debug(debug: Boolean, mode: String, number1: Int, number2: Int, displayNumber: String) {
+fun Info(viewModel: CalculatorViewModel) {
+val uiState by viewModel.uiState.collectAsState()
     Column {
-        Text("Debug")
-        Text("select mode: $mode")
-        if (debug) {
-            Column {
-                Row {
-                    Text("number1: $number1")
-                    Spacer(Modifier.padding(10.dp))
-                    Text("number2: $number2")
-                    Spacer(Modifier.padding(10.dp))
-                }
-                Row {
-                    Text("displayNumber: $displayNumber")
-                }
-            }
-        }
+        Text("Number1: " + uiState.number1.toString())
+        Text("mode: " + uiState.arithmetic)
     }
 }

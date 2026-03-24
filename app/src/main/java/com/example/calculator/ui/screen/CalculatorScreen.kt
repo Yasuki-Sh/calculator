@@ -9,24 +9,21 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.calculator.CalculatorViewModel
+import com.example.calculator.ui.screen.components.ArithmeticButton
 import com.example.calculator.ui.screen.components.NumberButton
 
 @Composable
-fun MainScreen(modifier: Modifier) {
+fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
     var displayNumber by remember { mutableStateOf("") }
-    var number1 by remember { mutableIntStateOf(0) }
-    var number2 by remember { mutableIntStateOf(0) }
-    var mode by remember { mutableStateOf("") }
 
     Column(modifier = modifier) {
-        Text("select mode: $mode")
-        Debug(true, mode, number1, number2, displayNumber)
+        Info(viewModel)
 
         val intDisplayNumber: Int = displayNumber.toIntOrNull() ?: 0
         Text(
@@ -38,10 +35,8 @@ fun MainScreen(modifier: Modifier) {
         Row {
             Button(
                 onClick = {
+                    viewModel.onACClick()
                     displayNumber = ""
-                    number1 = 0
-                    number2 = 0
-                    mode = ""
                 }
             ) {
                 Text("AC")
@@ -56,64 +51,36 @@ fun MainScreen(modifier: Modifier) {
             ) {
                 Text("%")
             }
-            Button(
-                onClick = {
-                    if (displayNumber != "") {
-                        number1 = intDisplayNumber
-                        displayNumber = ""
-                        mode = "÷"
-                    }
+            ArithmeticButton("÷", intDisplayNumber) {
+                viewModel.onArithmeticClick(intDisplayNumber, "÷")
+                displayNumber = ""
                 }
-            ) {
-                Text("÷")
             }
-        }
         Row {
             NumberButton("7") { displayNumber += it }
             NumberButton("8") { displayNumber += it }
             NumberButton("9") { displayNumber += it }
-            Button(
-                onClick = {
-                    if (displayNumber != "") {
-                        number1 = intDisplayNumber
-                        displayNumber = ""
-                        mode = "×"
-                    }
-                }
-            ) {
-                Text("×")
+            ArithmeticButton("×", intDisplayNumber) {
+                viewModel.onArithmeticClick(intDisplayNumber, "×")
+                displayNumber = ""
             }
         }
         Row {
             NumberButton("4") { displayNumber += it }
             NumberButton("5") { displayNumber += it }
             NumberButton("6") { displayNumber += it }
-            Button(
-                onClick = {
-                    if (displayNumber != "") {
-                        number1 = intDisplayNumber
-                        displayNumber = ""
-                        mode = "-"
-                    }
-                }
-            ) {
-                Text("-")
+            ArithmeticButton("-", intDisplayNumber) {
+                viewModel.onArithmeticClick(intDisplayNumber, "-")
+                displayNumber = ""
             }
         }
         Row {
             NumberButton("1") { displayNumber += it }
             NumberButton("2") { displayNumber += it }
             NumberButton("3") { displayNumber += it }
-            Button(
-                onClick = {
-                    if (displayNumber != "") {
-                        number1 = intDisplayNumber
-                        displayNumber = ""
-                        mode = "+"
-                    }
-                }
-            ) {
-                Text("+")
+            ArithmeticButton("+", intDisplayNumber) {
+                viewModel.onArithmeticClick(intDisplayNumber, "+")
+                displayNumber = ""
             }
         }
         Row {
@@ -130,17 +97,8 @@ fun MainScreen(modifier: Modifier) {
             }
             Button(
                 onClick = {
-                    if (displayNumber != "") {
-                        number2 = intDisplayNumber
-                        val result: Int = when (mode) {
-                            "+" -> number1 + number2
-                            "-" -> number1 - number2
-                            "×" -> number1 * number2
-                            "÷" -> number1 / number2
-                            else -> 0
-                        }
-                        displayNumber = result.toString()
-                    }
+                    viewModel.onEqualClick(intDisplayNumber)
+                    displayNumber = viewModel.uiState.value.result.toString()
                 }
             ) {
                 Text("=")
