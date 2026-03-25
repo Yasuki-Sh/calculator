@@ -12,6 +12,7 @@ class CalculatorViewModel: ViewModel() {
         val currentState = _uiState.value
         _uiState.value = currentState.copy(
             state = InputState.InputNumber1,
+            inputNumber = "",
             arithmetic = null,
             number1 = 0,
             number2 = null,
@@ -27,6 +28,7 @@ class CalculatorViewModel: ViewModel() {
                     _uiState.value = currentState.copy(
                         number1 = number,
                         state = InputState.InputNumber2,
+                        inputNumber = "",
                         arithmetic = arithmetic,
                     )
                 }
@@ -51,8 +53,30 @@ class CalculatorViewModel: ViewModel() {
             _uiState.value = currentState.copy(
                 number2 = number,
                 result = newResult,
-                state = InputState.InputNumber1
+                state = InputState.InputNumber1,
+                inputNumber = newResult.toString()
             )
+        }
+    }
+
+    fun onNumberClick(number: String) {
+        val currentState = _uiState.value
+        when (currentState.state) {
+            InputState.InputNumber1 -> {
+                val newInputNumber = currentState.inputNumber + number
+                _uiState.value = currentState.copy(
+                    inputNumber = newInputNumber
+                )
+            }
+
+            InputState.InputNumber2 -> {
+                val newInputNumber = currentState.inputNumber + number
+                _uiState.value = currentState.copy(
+                    inputNumber = newInputNumber,
+                )
+            }
+
+            // Result実装時、新しい数字を入力したら上書きして表示させる実装をする
         }
     }
 }
