@@ -34,11 +34,33 @@ class CalculatorViewModel: ViewModel() {
                 }
 
                 InputState.InputNumber2 -> {
-                    onEqualClick(number)
+                    val calculator = Calculator()
+                    val newResult = calculator.calculate(
+                        number1 = currentState.number1,
+                        number2 = number,
+                        arithmetic = currentState.arithmetic ?: return
+                    )
+                    _uiState.value = currentState.copy(
+                        number1 = newResult,
+                        result = 0,
+                        state = InputState.InputNumber2,
+                        inputNumber = "",
+                        arithmetic = arithmetic,
+                    )
+                }
+
+                InputState.Result -> {
+                    _uiState.value = currentState.copy(
+                        number1 = currentState.result,
+                        number2 = null,
+                        result = 0,
+                        state = InputState.InputNumber2,
+                        inputNumber = "",
+                        arithmetic = arithmetic,
+                    )
                 }
             }
         }
-        else return
     }
 
     fun onEqualClick(number: Int) {
@@ -53,7 +75,7 @@ class CalculatorViewModel: ViewModel() {
             _uiState.value = currentState.copy(
                 number2 = number,
                 result = newResult,
-                state = InputState.InputNumber1,
+                state = InputState.Result,
                 inputNumber = newResult.toString()
             )
         }
@@ -76,7 +98,16 @@ class CalculatorViewModel: ViewModel() {
                 )
             }
 
-            // Result実装時、新しい数字を入力したら上書きして表示させる実装をする
+            InputState.Result -> {
+                _uiState.value = currentState.copy(
+                    inputNumber = "" + number,
+                    state = InputState.InputNumber1,
+                    arithmetic = null,
+                    number1 = 0,
+                    number2 = null,
+                    result = 0,
+                )
+            }
         }
     }
 }
