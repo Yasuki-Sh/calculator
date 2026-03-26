@@ -23,6 +23,6 @@ fun Info(viewModel: CalculatorViewModel) {
         Text(uiState.number1.toString())
         Text(" $arithmetic ")
         Text(number2?.toString() ?: "")
-        Text(if(uiState.result != 0) " = " + uiState.result else "")
+        Text(if(uiState.result != 0.0) " = " + uiState.result else "")
     }
 }

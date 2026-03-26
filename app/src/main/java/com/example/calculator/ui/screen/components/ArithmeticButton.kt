@@ -7,8 +7,8 @@ import androidx.compose.runtime.Composable
 @Composable
 fun ArithmeticButton(
     arithmetic: String,
-    number: Int,
-    onClick: (Int) -> Unit
+    number: Double,
+    onClick: (Double) -> Unit
 ) {
     Button(
         onClick = { onClick(number) },

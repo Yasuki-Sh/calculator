@@ -20,7 +20,7 @@ import com.example.calculator.ui.screen.components.NumberButton
 @Composable
 fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
     val uiState by viewModel.uiState.collectAsState()
-    val inputNumber = uiState.inputNumber.toIntOrNull() ?:0
+    val inputNumber = uiState.inputNumber.toDoubleOrNull() ?:0.0
 
     Column(modifier = modifier) {
         Info(viewModel)
@@ -79,13 +79,13 @@ fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
         }
         Row {
             NumberButton("00") {
-                if( inputNumber != 0 ) viewModel.onNumberClick(it)
+                if( inputNumber != 0.0 ) viewModel.onNumberClick(it)
             }
             NumberButton("0") {
-                if( inputNumber != 0 ) viewModel.onNumberClick(it)
+                if( inputNumber != 0.0 ) viewModel.onNumberClick(it)
             }
             Button(
-                onClick = { /* TODO */ }
+                onClick = { viewModel.onDotClick() }
             ) {
                 Text(".")
             }
