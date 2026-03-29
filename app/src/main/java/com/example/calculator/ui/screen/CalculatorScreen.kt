@@ -40,7 +40,7 @@ fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
                 Text("AC")
             }
             Button(
-                onClick = { /* TODO */ }
+                onClick = { viewModel.onPlusMinusClick() }
             ) {
                 Text("+/-")
             }

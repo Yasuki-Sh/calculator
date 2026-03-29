@@ -13,6 +13,7 @@ class CalculatorViewModel: ViewModel() {
         _uiState.value = currentState.copy(
             state = InputState.InputNumber1,
             isDecimal = false,
+            isMinus = false,
             inputNumber = "0",
             arithmetic = null,
             number1 = 0.0,
@@ -22,14 +23,15 @@ class CalculatorViewModel: ViewModel() {
     }
 
     fun onArithmeticClick(number: Double, arithmetic: Arithmetic) {
-        val currentState = _uiState.value
         if (number != 0.0) {
+            val currentState = _uiState.value
             when (currentState.state) {
                 InputState.InputNumber1 -> {
                     _uiState.value = currentState.copy(
                         number1 = number,
                         state = InputState.InputNumber2,
                         isDecimal = false,
+                        isMinus = false,
                         inputNumber = "0",
                         arithmetic = arithmetic,
                     )
@@ -47,6 +49,7 @@ class CalculatorViewModel: ViewModel() {
                         result = 0.0,
                         state = InputState.InputNumber2,
                         isDecimal = false,
+                        isMinus = false,
                         inputNumber = "0",
                         arithmetic = arithmetic,
                     )
@@ -59,6 +62,7 @@ class CalculatorViewModel: ViewModel() {
                         result = 0.0,
                         state = InputState.InputNumber2,
                         isDecimal = false,
+                        isMinus = false,
                         inputNumber = "0",
                         arithmetic = arithmetic,
                     )
@@ -126,6 +130,34 @@ class CalculatorViewModel: ViewModel() {
                 inputNumber = newInputNumber,
                 isDecimal = true
             )
+        }
+    }
+
+    fun onPlusMinusClick() {
+        val currentState = _uiState.value
+        val newInputNumber =
+            if (currentState.isMinus) {
+                currentState.inputNumber.substring(1)
+            } else if (currentState.inputNumber != "0") {
+                "-" + currentState.inputNumber
+            } else return
+
+        if (currentState.state != InputState.Result) {
+            when (currentState.isMinus) {
+                false -> {
+                    _uiState.value = currentState.copy(
+                        inputNumber = newInputNumber,
+                        isMinus = true,
+                    )
+                }
+
+                true -> {
+                    _uiState.value = currentState.copy(
+                        inputNumber = newInputNumber,
+                        isMinus = false,
+                    )
+                }
+            }
         }
     }
 }
