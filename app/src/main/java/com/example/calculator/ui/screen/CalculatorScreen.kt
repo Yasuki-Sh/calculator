@@ -79,11 +79,11 @@ fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
         }
         Row {
             NumberButton("00") {
-                if( inputNumber != 0.0 ) viewModel.onNumberClick(it)
+                // 初期値(0)のときに00にならないように実装しています
+                viewModel.onNumberClick("0")
+                viewModel.onNumberClick("0")
             }
-            NumberButton("0") {
-                if( inputNumber != 0.0 ) viewModel.onNumberClick(it)
-            }
+            NumberButton("0") { viewModel.onNumberClick(it) }
             Button(
                 onClick = { viewModel.onDotClick() }
             ) {
