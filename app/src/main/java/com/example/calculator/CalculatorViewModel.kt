@@ -57,7 +57,7 @@ class CalculatorViewModel: ViewModel() {
 
                 InputState.Result -> {
                     _uiState.value = currentState.copy(
-                        number1 = currentState.result,
+                        number1 = currentState.inputNumber.toDouble(),
                         number2 = null,
                         result = 0.0,
                         state = InputState.InputNumber2,
@@ -142,21 +142,19 @@ class CalculatorViewModel: ViewModel() {
                 "-" + currentState.inputNumber
             } else return
 
-        if (currentState.state != InputState.Result) {
-            when (currentState.isMinus) {
-                false -> {
-                    _uiState.value = currentState.copy(
-                        inputNumber = newInputNumber,
-                        isMinus = true,
-                    )
-                }
+        when (currentState.isMinus) {
+            false -> {
+                _uiState.value = currentState.copy(
+                    inputNumber = newInputNumber,
+                    isMinus = true,
+                )
+            }
 
-                true -> {
-                    _uiState.value = currentState.copy(
-                        inputNumber = newInputNumber,
-                        isMinus = false,
-                    )
-                }
+            true -> {
+                _uiState.value = currentState.copy(
+                    inputNumber = newInputNumber,
+                    isMinus = false,
+                )
             }
         }
     }
