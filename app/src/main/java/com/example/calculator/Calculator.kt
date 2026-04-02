@@ -1,8 +1,10 @@
 package com.example.calculator
 
+import java.math.BigDecimal
+
 class Calculator {
-    fun calculate(number1: Double, number2: Double, arithmetic: Arithmetic): Result<Double> {
-        if(number2 == 0.0 && arithmetic == Arithmetic.Divide)
+    fun calculate(number1: BigDecimal, number2: BigDecimal, arithmetic: Arithmetic): Result<BigDecimal> {
+        if(number2 == "0".toBigDecimal() && arithmetic == Arithmetic.Divide)
             return Result.failure(ArithmeticException("ゼロ除算"))
 
         val result = when (arithmetic) {

@@ -3,6 +3,7 @@ package com.example.calculator
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import java.math.BigDecimal
 
 class CalculatorViewModel: ViewModel() {
     private val _uiState = MutableStateFlow(CalculatorUiState())
@@ -14,13 +15,14 @@ class CalculatorViewModel: ViewModel() {
             state = InputState.InputNumber1,
             inputNumber = "0",
             arithmetic = null,
-            number1 = 0.0,
+            number1 = "0".toBigDecimal(),
             number2 = null,
-            result = 0.0,
+            result = "0".toBigDecimal(),
         )
     }
 
-    fun onArithmeticClick(number: Double, arithmetic: Arithmetic) {
+    fun onArithmeticClick(numberString: String, arithmetic: Arithmetic) {
+        val number = numberString.toBigDecimal()
         val currentState = _uiState.value
         when (currentState.state) {
             InputState.InputNumber1 -> {
@@ -39,14 +41,14 @@ class CalculatorViewModel: ViewModel() {
                     number2 = number,
                     arithmetic = currentState.arithmetic ?: return
                 )
-                val resultValue: Double = newResult.fold(
+                val resultValue: BigDecimal = newResult.fold(
                     onSuccess = { it },
-                    onFailure = { 0.0 }
+                    onFailure = { "0".toBigDecimal() }
                 )
 
                 _uiState.value = currentState.copy(
                     number1 = resultValue,
-                    result = 0.0,
+                    result = "0".toBigDecimal(),
                     state =
                         if (newResult.isSuccess) InputState.InputNumber2
                         else InputState.Error,
@@ -57,9 +59,9 @@ class CalculatorViewModel: ViewModel() {
 
             InputState.Result -> {
                 _uiState.value = currentState.copy(
-                    number1 = currentState.inputNumber.toDouble(),
+                    number1 = currentState.inputNumber.toBigDecimal(),
                     number2 = null,
-                    result = 0.0,
+                    result = "0".toBigDecimal(),
                     state = InputState.InputNumber2,
                     inputNumber = "0",
                     arithmetic = arithmetic,
@@ -70,7 +72,8 @@ class CalculatorViewModel: ViewModel() {
         }
     }
 
-    fun onEqualClick(number: Double) {
+    fun onEqualClick(numberString: String) {
+        val number = numberString.toBigDecimal()
         val currentState = _uiState.value
         val calculator = Calculator()
         if (currentState.state == InputState.InputNumber2) {
@@ -79,9 +82,9 @@ class CalculatorViewModel: ViewModel() {
                 number2 = number,
                 arithmetic = currentState.arithmetic ?: return,
             )
-            val resultValue: Double = newResult.fold(
+            val resultValue: BigDecimal = newResult.fold(
                 onSuccess = { it },
-                onFailure = { 0.0 }
+                onFailure = { "0".toBigDecimal() }
             )
 
             _uiState.value = currentState.copy(
@@ -120,9 +123,9 @@ class CalculatorViewModel: ViewModel() {
                     inputNumber = number,
                     state = InputState.InputNumber1,
                     arithmetic = null,
-                    number1 = 0.0,
+                    number1 = "0".toBigDecimal(),
                     number2 = null,
-                    result = 0.0,
+                    result = "0".toBigDecimal(),
                 )
             }
 
@@ -131,9 +134,9 @@ class CalculatorViewModel: ViewModel() {
                     inputNumber = number,
                     state = InputState.InputNumber1,
                     arithmetic = null,
-                    number1 = 0.0,
+                    number1 = "0".toBigDecimal(),
                     number2 = null,
-                    result = 0.0,
+                    result = "0".toBigDecimal(),
                 )
             }
         }
