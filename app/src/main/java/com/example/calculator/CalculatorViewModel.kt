@@ -188,4 +188,19 @@ class CalculatorViewModel: ViewModel() {
             }
         }
     }
+
+    fun onBackSpaceClick() {
+        val currentState = _uiState.value
+        if (currentState.state == InputState.Error) return
+
+        val backSpace = currentState.inputNumber.dropLast(1)
+
+        val newInputNumber = if(backSpace.isEmpty() || backSpace == "-") "0" else backSpace
+
+        _uiState.value = currentState.copy(
+            inputNumber = newInputNumber,
+            isDecimal = newInputNumber.contains("."),
+            isMinus = newInputNumber.startsWith("-"),
+        )
+    }
 }

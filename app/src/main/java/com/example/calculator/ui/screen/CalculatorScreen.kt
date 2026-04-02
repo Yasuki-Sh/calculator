@@ -45,9 +45,9 @@ fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
                 Text("+/-")
             }
             Button(
-                onClick = { /* TODO */ }
+                onClick = { viewModel.onBackSpaceClick() }
             ) {
-                Text("%")
+                Text("←")
             }
             ArithmeticButton("÷", inputNumber) {
                 viewModel.onArithmeticClick(inputNumber, Arithmetic.Divide)
