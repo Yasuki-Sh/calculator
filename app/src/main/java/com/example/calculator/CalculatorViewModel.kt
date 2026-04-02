@@ -12,8 +12,6 @@ class CalculatorViewModel: ViewModel() {
         val currentState = _uiState.value
         _uiState.value = currentState.copy(
             state = InputState.InputNumber1,
-            isDecimal = false,
-            isMinus = false,
             inputNumber = "0",
             arithmetic = null,
             number1 = 0.0,
@@ -29,8 +27,6 @@ class CalculatorViewModel: ViewModel() {
                 _uiState.value = currentState.copy(
                     number1 = number,
                     state = InputState.InputNumber2,
-                    isDecimal = false,
-                    isMinus = false,
                     inputNumber = "0",
                     arithmetic = arithmetic,
                 )
@@ -54,8 +50,6 @@ class CalculatorViewModel: ViewModel() {
                     state =
                         if (newResult.isSuccess) InputState.InputNumber2
                         else InputState.Error,
-                    isDecimal = false,
-                    isMinus = false,
                     inputNumber = "0",
                     arithmetic = arithmetic,
                 )
@@ -67,8 +61,6 @@ class CalculatorViewModel: ViewModel() {
                     number2 = null,
                     result = 0.0,
                     state = InputState.InputNumber2,
-                    isDecimal = false,
-                    isMinus = false,
                     inputNumber = "0",
                     arithmetic = arithmetic,
                 )
@@ -98,7 +90,6 @@ class CalculatorViewModel: ViewModel() {
                 state =
                     if (newResult.isSuccess) InputState.Result
                     else InputState.Error,
-                isDecimal = true,
                 inputNumber =
                     if (newResult.isSuccess) resultValue.toString()
                     else "未定義"
@@ -128,7 +119,6 @@ class CalculatorViewModel: ViewModel() {
                 _uiState.value = currentState.copy(
                     inputNumber = number,
                     state = InputState.InputNumber1,
-                    isDecimal = false,
                     arithmetic = null,
                     number1 = 0.0,
                     number2 = null,
@@ -140,7 +130,6 @@ class CalculatorViewModel: ViewModel() {
                 _uiState.value = currentState.copy(
                     inputNumber = number,
                     state = InputState.InputNumber1,
-                    isDecimal = false,
                     arithmetic = null,
                     number1 = 0.0,
                     number2 = null,
@@ -157,7 +146,6 @@ class CalculatorViewModel: ViewModel() {
         if (!currentState.isDecimal) {
             _uiState.value = currentState.copy(
                 inputNumber = newInputNumber,
-                isDecimal = true
             )
         }
     }
@@ -170,22 +158,11 @@ class CalculatorViewModel: ViewModel() {
             } else if (currentState.inputNumber != "0") {
                 "-" + currentState.inputNumber
             } else return
-        if (currentState.state != InputState.Error) {
-            when (currentState.isMinus) {
-                false -> {
-                    _uiState.value = currentState.copy(
-                        inputNumber = newInputNumber,
-                        isMinus = true,
-                    )
-                }
 
-                true -> {
-                    _uiState.value = currentState.copy(
-                        inputNumber = newInputNumber,
-                        isMinus = false,
-                    )
-                }
-            }
+        if (currentState.state != InputState.Error) {
+            _uiState.value = currentState.copy(
+                inputNumber = newInputNumber
+            )
         }
     }
 
@@ -198,9 +175,7 @@ class CalculatorViewModel: ViewModel() {
         val newInputNumber = if(backSpace.isEmpty() || backSpace == "-") "0" else backSpace
 
         _uiState.value = currentState.copy(
-            inputNumber = newInputNumber,
-            isDecimal = newInputNumber.contains("."),
-            isMinus = newInputNumber.startsWith("-"),
+            inputNumber = newInputNumber
         )
     }
 }
