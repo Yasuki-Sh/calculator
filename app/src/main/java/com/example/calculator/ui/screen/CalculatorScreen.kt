@@ -79,9 +79,7 @@ fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
         }
         Row {
             NumberButton("00") {
-                // 初期値(0)のときに00にならないように実装しています
-                viewModel.onNumberClick("0")
-                viewModel.onNumberClick("0")
+                viewModel.onDoubleZeroClick()
             }
             NumberButton("0") { viewModel.onNumberClick(it) }
             Button(

@@ -143,6 +143,11 @@ class CalculatorViewModel: ViewModel() {
         }
     }
 
+    fun onDoubleZeroClick() {
+        onNumberClick("0")
+        onNumberClick("0")
+    }
+
     fun onDotClick() {
         val currentState = _uiState.value
         val newInputNumber = currentState.inputNumber + "."
