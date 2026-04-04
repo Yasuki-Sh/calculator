@@ -7,6 +7,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import com.example.calculator.Arithmetic
 import com.example.calculator.CalculatorViewModel
+import com.example.calculator.InputState
 
 @Composable
 fun Info(viewModel: CalculatorViewModel) {
@@ -22,7 +23,7 @@ fun Info(viewModel: CalculatorViewModel) {
     Row {
         Text(uiState.number1.toString())
         Text(" $arithmetic ")
-        Text(number2?.toString() ?: "")
-        Text(if(uiState.result != "0".toBigDecimal()) " = " + uiState.result else "")
+        Text(if(uiState.state == InputState.Result || uiState.state == InputState.Error) number2.toString() else "")
+        Text(if(uiState.state == InputState.Result || uiState.state == InputState.Error) " = " + uiState.result else "")
     }
 }

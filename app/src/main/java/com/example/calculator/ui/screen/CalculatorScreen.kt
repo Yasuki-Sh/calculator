@@ -49,7 +49,7 @@ fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
             ) {
                 Text("←")
             }
-            ArithmeticButton("÷", inputNumber) {
+            ArithmeticButton("÷") {
                 viewModel.onArithmeticClick(inputNumber, Arithmetic.Divide)
                 }
             }
@@ -57,7 +57,7 @@ fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
             NumberButton("7") { viewModel.onNumberClick(it) }
             NumberButton("8") { viewModel.onNumberClick(it) }
             NumberButton("9") { viewModel.onNumberClick(it) }
-            ArithmeticButton("×", inputNumber) {
+            ArithmeticButton("×") {
                 viewModel.onArithmeticClick(inputNumber, Arithmetic.Multiply)
             }
         }
@@ -65,7 +65,7 @@ fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
             NumberButton("4") { viewModel.onNumberClick(it) }
             NumberButton("5") { viewModel.onNumberClick(it) }
             NumberButton("6") { viewModel.onNumberClick(it) }
-            ArithmeticButton("-", inputNumber) {
+            ArithmeticButton("-") {
                 viewModel.onArithmeticClick(inputNumber, Arithmetic.Subtract)
             }
         }
@@ -73,7 +73,7 @@ fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
             NumberButton("1") { viewModel.onNumberClick(it) }
             NumberButton("2") { viewModel.onNumberClick(it) }
             NumberButton("3") { viewModel.onNumberClick(it) }
-            ArithmeticButton("+", inputNumber) {
+            ArithmeticButton("+") {
                 viewModel.onArithmeticClick(inputNumber,Arithmetic.Add)
             }
         }

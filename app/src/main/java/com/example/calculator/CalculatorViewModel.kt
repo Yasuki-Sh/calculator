@@ -16,16 +16,16 @@ class CalculatorViewModel: ViewModel() {
             inputNumber = "0",
             arithmetic = null,
             number1 = "0".toBigDecimal(),
-            number2 = null,
+            number2 = "0".toBigDecimal(),
             result = "0".toBigDecimal(),
         )
     }
 
     fun onArithmeticClick(numberString: String, arithmetic: Arithmetic) {
-        val number = numberString.toBigDecimal()
         val currentState = _uiState.value
         when (currentState.state) {
             InputState.InputNumber1 -> {
+                val number = numberString.toBigDecimal()
                 _uiState.value = currentState.copy(
                     number1 = number,
                     state = InputState.InputNumber2,
@@ -35,6 +35,7 @@ class CalculatorViewModel: ViewModel() {
             }
 
             InputState.InputNumber2 -> {
+                val number = numberString.toBigDecimal()
                 val calculator = Calculator()
                 val newResult = calculator.calculate(
                     number1 = currentState.number1,
@@ -60,7 +61,7 @@ class CalculatorViewModel: ViewModel() {
             InputState.Result -> {
                 _uiState.value = currentState.copy(
                     number1 = currentState.inputNumber.toBigDecimal(),
-                    number2 = null,
+                    number2 = "0".toBigDecimal(),
                     result = "0".toBigDecimal(),
                     state = InputState.InputNumber2,
                     inputNumber = "0",
@@ -73,10 +74,10 @@ class CalculatorViewModel: ViewModel() {
     }
 
     fun onEqualClick(numberString: String) {
-        val number = numberString.toBigDecimal()
         val currentState = _uiState.value
         val calculator = Calculator()
         if (currentState.state == InputState.InputNumber2) {
+            val number = numberString.toBigDecimal()
             val newResult = calculator.calculate(
                 number1 = currentState.number1,
                 number2 = number,
@@ -124,7 +125,7 @@ class CalculatorViewModel: ViewModel() {
                     state = InputState.InputNumber1,
                     arithmetic = null,
                     number1 = "0".toBigDecimal(),
-                    number2 = null,
+                    number2 = "0".toBigDecimal(),
                     result = "0".toBigDecimal(),
                 )
             }
@@ -135,7 +136,7 @@ class CalculatorViewModel: ViewModel() {
                     state = InputState.InputNumber1,
                     arithmetic = null,
                     number1 = "0".toBigDecimal(),
-                    number2 = null,
+                    number2 = "0".toBigDecimal(),
                     result = "0".toBigDecimal(),
                 )
             }
