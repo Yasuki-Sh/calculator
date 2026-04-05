@@ -1,6 +1,9 @@
 package com.example.calculator
 
 import androidx.lifecycle.ViewModel
+import com.example.calculator.domain.Arithmetic
+import com.example.calculator.domain.Calculator
+import com.example.calculator.domain.InputState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import java.math.BigDecimal

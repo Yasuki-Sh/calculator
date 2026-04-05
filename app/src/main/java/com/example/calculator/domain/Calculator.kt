@@ -1,4 +1,4 @@
-package com.example.calculator
+package com.example.calculator.domain
 
 import java.math.BigDecimal
 
