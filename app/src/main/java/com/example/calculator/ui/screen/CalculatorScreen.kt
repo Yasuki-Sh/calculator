@@ -78,9 +78,7 @@ fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
             }
         }
         Row {
-            NumberButton("00") {
-                viewModel.onDoubleZeroClick()
-            }
+            NumberButton("00") { viewModel.onNumberClick(it) }
             NumberButton("0") { viewModel.onNumberClick(it) }
             Button(
                 onClick = { viewModel.onDotClick() }
