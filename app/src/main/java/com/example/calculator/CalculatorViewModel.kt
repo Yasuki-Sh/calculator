@@ -18,17 +18,17 @@ class CalculatorViewModel: ViewModel() {
             state = InputState.InputNumber1,
             inputNumber = "0",
             arithmetic = null,
-            number1 = "0".toBigDecimal(),
-            number2 = "0".toBigDecimal(),
-            result = "0".toBigDecimal(),
+            number1 = BigDecimal.ZERO,
+            number2 = BigDecimal.ZERO,
+            result = BigDecimal.ZERO,
         )
     }
 
     fun onArithmeticClick(numberString: String, arithmetic: Arithmetic) {
         val currentState = _uiState.value
+        val number = numberString.toBigDecimalOrNull()?: BigDecimal.ZERO
         when (currentState.state) {
             InputState.InputNumber1 -> {
-                val number = numberString.toBigDecimal()
                 _uiState.value = currentState.copy(
                     number1 = number,
                     state = InputState.InputNumber2,
@@ -38,7 +38,6 @@ class CalculatorViewModel: ViewModel() {
             }
 
             InputState.InputNumber2 -> {
-                val number = numberString.toBigDecimal()
                 val calculator = Calculator()
                 val newResult = calculator.calculate(
                     number1 = currentState.number1,
@@ -47,12 +46,12 @@ class CalculatorViewModel: ViewModel() {
                 )
                 val resultValue: BigDecimal = newResult.fold(
                     onSuccess = { it },
-                    onFailure = { "0".toBigDecimal() }
+                    onFailure = { BigDecimal.ZERO }
                 )
 
                 _uiState.value = currentState.copy(
                     number1 = resultValue,
-                    result = "0".toBigDecimal(),
+                    result = BigDecimal.ZERO,
                     state =
                         if (newResult.isSuccess) InputState.InputNumber2
                         else InputState.Error,
@@ -64,8 +63,8 @@ class CalculatorViewModel: ViewModel() {
             InputState.Result -> {
                 _uiState.value = currentState.copy(
                     number1 = currentState.inputNumber.toBigDecimal(),
-                    number2 = "0".toBigDecimal(),
-                    result = "0".toBigDecimal(),
+                    number2 = BigDecimal.ZERO,
+                    result = BigDecimal.ZERO,
                     state = InputState.InputNumber2,
                     inputNumber = "0",
                     arithmetic = arithmetic,
@@ -79,8 +78,8 @@ class CalculatorViewModel: ViewModel() {
     fun onEqualClick(numberString: String) {
         val currentState = _uiState.value
         val calculator = Calculator()
+        val number = numberString.toBigDecimalOrNull()?: BigDecimal.ZERO
         if (currentState.state == InputState.InputNumber2) {
-            val number = numberString.toBigDecimal()
             val newResult = calculator.calculate(
                 number1 = currentState.number1,
                 number2 = number,
@@ -88,7 +87,7 @@ class CalculatorViewModel: ViewModel() {
             )
             val resultValue: BigDecimal = newResult.fold(
                 onSuccess = { it },
-                onFailure = { "0".toBigDecimal() }
+                onFailure = { BigDecimal.ZERO }
             )
 
             _uiState.value = currentState.copy(
@@ -127,9 +126,9 @@ class CalculatorViewModel: ViewModel() {
                     inputNumber = number,
                     state = InputState.InputNumber1,
                     arithmetic = null,
-                    number1 = "0".toBigDecimal(),
-                    number2 = "0".toBigDecimal(),
-                    result = "0".toBigDecimal(),
+                    number1 = BigDecimal.ZERO,
+                    number2 = BigDecimal.ZERO,
+                    result = BigDecimal.ZERO,
                 )
             }
 
@@ -138,9 +137,9 @@ class CalculatorViewModel: ViewModel() {
                     inputNumber = number,
                     state = InputState.InputNumber1,
                     arithmetic = null,
-                    number1 = "0".toBigDecimal(),
-                    number2 = "0".toBigDecimal(),
-                    result = "0".toBigDecimal(),
+                    number1 = BigDecimal.ZERO,
+                    number2 = BigDecimal.ZERO,
+                    result = BigDecimal.ZERO,
                 )
             }
         }
