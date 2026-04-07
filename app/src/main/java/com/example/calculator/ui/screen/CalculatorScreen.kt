@@ -20,13 +20,12 @@ import com.example.calculator.ui.screen.components.NumberButton
 @Composable
 fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
     val uiState by viewModel.uiState.collectAsState()
-    val inputNumber = uiState.inputNumber
 
     Column(modifier = modifier) {
         Info(viewModel)
 
         Text(
-            text = uiState.inputNumber,
+            text = uiState.inputNumberString,
             modifier = Modifier.fillMaxWidth()
                 .padding(10.dp)
                 .border(1.dp, color = androidx.compose.ui.graphics.Color.Black)
@@ -50,7 +49,7 @@ fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
                 Text("←")
             }
             ArithmeticButton("÷") {
-                viewModel.onArithmeticClick(inputNumber, Arithmetic.Divide)
+                viewModel.onArithmeticClick(Arithmetic.Divide)
                 }
             }
         Row {
@@ -58,7 +57,7 @@ fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
             NumberButton("8") { viewModel.onNumberClick(it) }
             NumberButton("9") { viewModel.onNumberClick(it) }
             ArithmeticButton("×") {
-                viewModel.onArithmeticClick(inputNumber, Arithmetic.Multiply)
+                viewModel.onArithmeticClick(Arithmetic.Multiply)
             }
         }
         Row {
@@ -66,7 +65,7 @@ fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
             NumberButton("5") { viewModel.onNumberClick(it) }
             NumberButton("6") { viewModel.onNumberClick(it) }
             ArithmeticButton("-") {
-                viewModel.onArithmeticClick(inputNumber, Arithmetic.Subtract)
+                viewModel.onArithmeticClick(Arithmetic.Subtract)
             }
         }
         Row {
@@ -74,7 +73,7 @@ fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
             NumberButton("2") { viewModel.onNumberClick(it) }
             NumberButton("3") { viewModel.onNumberClick(it) }
             ArithmeticButton("+") {
-                viewModel.onArithmeticClick(inputNumber,Arithmetic.Add)
+                viewModel.onArithmeticClick(Arithmetic.Add)
             }
         }
         Row {
@@ -87,7 +86,7 @@ fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
             }
             Button(
                 onClick = {
-                    viewModel.onEqualClick(inputNumber)
+                    viewModel.onEqualClick()
                 }
             ) {
                 Text("=")
