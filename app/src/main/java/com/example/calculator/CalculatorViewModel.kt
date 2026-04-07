@@ -140,8 +140,9 @@ class CalculatorViewModel: ViewModel() {
     fun onDotClick() {
         val currentState = _uiState.value
         val newInputNumber = currentState.inputNumberString + "."
+        val isInputState = currentState.state == InputState.InputNumber1 || currentState.state == InputState.InputNumber2
 
-        if (!currentState.isDecimal) {
+        if (isInputState && !currentState.isDecimal) {
             _uiState.value = currentState.copy(
                 inputNumberString = newInputNumber,
             )
