@@ -123,17 +123,7 @@ class CalculatorViewModel: ViewModel() {
                 )
             }
 
-            InputState.Result -> {
-                _uiState.value = currentState.copy(
-                    inputNumberString = number,
-                    state = InputState.InputNumber1,
-                    arithmetic = null,
-                    number1 = BigDecimal.ZERO,
-                    number2 = BigDecimal.ZERO,
-                    result = BigDecimal.ZERO,
-                )
-            }
-
+            InputState.Result,
             InputState.Error -> {
                 _uiState.value = currentState.copy(
                     inputNumberString = number,
