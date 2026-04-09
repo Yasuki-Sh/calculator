@@ -13,7 +13,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.calculator.domain.Arithmetic
-import com.example.calculator.CalculatorViewModel
+import com.example.calculator.ui.CalculatorViewModel
 import com.example.calculator.ui.screen.components.ArithmeticButton
 import com.example.calculator.ui.screen.components.NumberButton
 

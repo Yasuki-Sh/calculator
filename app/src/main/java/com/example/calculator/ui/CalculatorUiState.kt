@@ -1,7 +1,6 @@
-package com.example.calculator
+package com.example.calculator.ui
 
 import com.example.calculator.domain.Arithmetic
-import com.example.calculator.domain.InputState
 import java.math.BigDecimal
 
 data class CalculatorUiState(
