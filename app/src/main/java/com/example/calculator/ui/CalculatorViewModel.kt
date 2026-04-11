@@ -1,6 +1,8 @@
-package com.example.calculator
+package com.example.calculator.ui
 
 import androidx.lifecycle.ViewModel
+import com.example.calculator.domain.Arithmetic
+import com.example.calculator.domain.Calculator
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import java.math.BigDecimal
@@ -13,29 +15,28 @@ class CalculatorViewModel: ViewModel() {
         val currentState = _uiState.value
         _uiState.value = currentState.copy(
             state = InputState.InputNumber1,
-            inputNumber = "0",
+            inputNumberString = "0",
             arithmetic = null,
-            number1 = "0".toBigDecimal(),
-            number2 = "0".toBigDecimal(),
-            result = "0".toBigDecimal(),
+            number1 = BigDecimal.ZERO,
+            number2 = BigDecimal.ZERO,
+            result = BigDecimal.ZERO,
         )
     }
 
-    fun onArithmeticClick(numberString: String, arithmetic: Arithmetic) {
+    fun onArithmeticClick(arithmetic: Arithmetic) {
         val currentState = _uiState.value
+        val number = currentState.inputNumber
         when (currentState.state) {
             InputState.InputNumber1 -> {
-                val number = numberString.toBigDecimal()
                 _uiState.value = currentState.copy(
                     number1 = number,
                     state = InputState.InputNumber2,
-                    inputNumber = "0",
+                    inputNumberString = "0",
                     arithmetic = arithmetic,
                 )
             }
 
             InputState.InputNumber2 -> {
-                val number = numberString.toBigDecimal()
                 val calculator = Calculator()
                 val newResult = calculator.calculate(
                     number1 = currentState.number1,
@@ -44,27 +45,27 @@ class CalculatorViewModel: ViewModel() {
                 )
                 val resultValue: BigDecimal = newResult.fold(
                     onSuccess = { it },
-                    onFailure = { "0".toBigDecimal() }
+                    onFailure = { BigDecimal.ZERO }
                 )
 
                 _uiState.value = currentState.copy(
                     number1 = resultValue,
-                    result = "0".toBigDecimal(),
+                    result = BigDecimal.ZERO,
                     state =
                         if (newResult.isSuccess) InputState.InputNumber2
                         else InputState.Error,
-                    inputNumber = "0",
+                    inputNumberString = "0",
                     arithmetic = arithmetic,
                 )
             }
 
             InputState.Result -> {
                 _uiState.value = currentState.copy(
-                    number1 = currentState.inputNumber.toBigDecimal(),
-                    number2 = "0".toBigDecimal(),
-                    result = "0".toBigDecimal(),
+                    number1 = currentState.inputNumber,
+                    number2 = BigDecimal.ZERO,
+                    result = BigDecimal.ZERO,
                     state = InputState.InputNumber2,
-                    inputNumber = "0",
+                    inputNumberString = "0",
                     arithmetic = arithmetic,
                 )
             }
@@ -73,11 +74,11 @@ class CalculatorViewModel: ViewModel() {
         }
     }
 
-    fun onEqualClick(numberString: String) {
+    fun onEqualClick() {
         val currentState = _uiState.value
         val calculator = Calculator()
+        val number = currentState.inputNumber
         if (currentState.state == InputState.InputNumber2) {
-            val number = numberString.toBigDecimal()
             val newResult = calculator.calculate(
                 number1 = currentState.number1,
                 number2 = number,
@@ -85,7 +86,7 @@ class CalculatorViewModel: ViewModel() {
             )
             val resultValue: BigDecimal = newResult.fold(
                 onSuccess = { it },
-                onFailure = { "0".toBigDecimal() }
+                onFailure = { BigDecimal.ZERO }
             )
 
             _uiState.value = currentState.copy(
@@ -94,7 +95,7 @@ class CalculatorViewModel: ViewModel() {
                 state =
                     if (newResult.isSuccess) InputState.Result
                     else InputState.Error,
-                inputNumber =
+                inputNumberString =
                     if (newResult.isSuccess) resultValue.toString()
                     else "未定義"
             )
@@ -104,57 +105,45 @@ class CalculatorViewModel: ViewModel() {
     fun onNumberClick(number: String) {
         val currentState = _uiState.value
         val newInputNumber =
-            if (currentState.inputNumber == "0") number else currentState.inputNumber + number
+            if (number == "00" && currentState.inputNumberString == "0") "0"
+            else if (currentState.inputNumberString == "0") number
+            else currentState.inputNumberString + number
 
         when (currentState.state) {
             InputState.InputNumber1 -> {
                 _uiState.value = currentState.copy(
-                    inputNumber = newInputNumber
+                    inputNumberString = newInputNumber
                 )
             }
 
             InputState.InputNumber2 -> {
                 _uiState.value = currentState.copy(
-                    inputNumber = newInputNumber,
+                    inputNumberString = newInputNumber,
                 )
             }
 
-            InputState.Result -> {
-                _uiState.value = currentState.copy(
-                    inputNumber = number,
-                    state = InputState.InputNumber1,
-                    arithmetic = null,
-                    number1 = "0".toBigDecimal(),
-                    number2 = "0".toBigDecimal(),
-                    result = "0".toBigDecimal(),
-                )
-            }
-
+            InputState.Result,
             InputState.Error -> {
                 _uiState.value = currentState.copy(
-                    inputNumber = number,
+                    inputNumberString = number,
                     state = InputState.InputNumber1,
                     arithmetic = null,
-                    number1 = "0".toBigDecimal(),
-                    number2 = "0".toBigDecimal(),
-                    result = "0".toBigDecimal(),
+                    number1 = BigDecimal.ZERO,
+                    number2 = BigDecimal.ZERO,
+                    result = BigDecimal.ZERO,
                 )
             }
         }
     }
 
-    fun onDoubleZeroClick() {
-        onNumberClick("0")
-        onNumberClick("0")
-    }
-
     fun onDotClick() {
         val currentState = _uiState.value
-        val newInputNumber = currentState.inputNumber + "."
+        val newInputNumber = currentState.inputNumberString + "."
+        val isInputState = currentState.state == InputState.InputNumber1 || currentState.state == InputState.InputNumber2
 
-        if (!currentState.isDecimal) {
+        if (isInputState && !currentState.isDecimal) {
             _uiState.value = currentState.copy(
-                inputNumber = newInputNumber,
+                inputNumberString = newInputNumber,
             )
         }
     }
@@ -163,14 +152,14 @@ class CalculatorViewModel: ViewModel() {
         val currentState = _uiState.value
         val newInputNumber =
             if (currentState.isMinus) {
-                currentState.inputNumber.substring(1)
-            } else if (currentState.inputNumber != "0") {
-                "-" + currentState.inputNumber
+                currentState.inputNumberString.substring(1)
+            } else if (currentState.inputNumberString != "0") {
+                "-" + currentState.inputNumberString
             } else return
 
         if (currentState.state != InputState.Error) {
             _uiState.value = currentState.copy(
-                inputNumber = newInputNumber
+                inputNumberString = newInputNumber
             )
         }
     }
@@ -179,12 +168,12 @@ class CalculatorViewModel: ViewModel() {
         val currentState = _uiState.value
         if (currentState.state == InputState.Error) return
 
-        val backSpace = currentState.inputNumber.dropLast(1)
+        val backSpace = currentState.inputNumberString.dropLast(1)
 
         val newInputNumber = if(backSpace.isEmpty() || backSpace == "-") "0" else backSpace
 
         _uiState.value = currentState.copy(
-            inputNumber = newInputNumber
+            inputNumberString = newInputNumber
         )
     }
 }

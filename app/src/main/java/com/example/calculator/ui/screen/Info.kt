@@ -5,9 +5,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import com.example.calculator.Arithmetic
-import com.example.calculator.CalculatorViewModel
-import com.example.calculator.InputState
+import com.example.calculator.domain.Arithmetic
+import com.example.calculator.ui.CalculatorViewModel
+import com.example.calculator.ui.InputState
 
 @Composable
 fun Info(viewModel: CalculatorViewModel) {

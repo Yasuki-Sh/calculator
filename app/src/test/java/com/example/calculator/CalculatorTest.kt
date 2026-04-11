@@ -1,5 +1,7 @@
 package com.example.calculator
 
+import com.example.calculator.domain.Arithmetic
+import com.example.calculator.domain.Calculator
 import org.junit.Test
 import org.junit.Assert.*
 import org.junit.Before

@@ -1,4 +1,4 @@
-package com.example.calculator
+package com.example.calculator.ui
 
 enum class InputState {
     InputNumber1,
