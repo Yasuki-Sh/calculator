@@ -1,0 +1,96 @@
+package com.example.calculator.ui.screen
+
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.example.calculator.domain.Arithmetic
+import com.example.calculator.ui.CalculatorViewModel
+import com.example.calculator.ui.screen.components.ArithmeticButton
+import com.example.calculator.ui.screen.components.NumberButton
+
+@Composable
+fun CalculatorScreen(modifier: Modifier, viewModel: CalculatorViewModel) {
+    val uiState by viewModel.uiState.collectAsState()
+
+    Column(modifier = modifier) {
+        Info(viewModel)
+
+        Text(
+            text = uiState.inputNumberString,
+            modifier = Modifier.fillMaxWidth()
+                .padding(10.dp)
+                .border(1.dp, color = androidx.compose.ui.graphics.Color.Black)
+        )
+        Row {
+            Button(
+                onClick = {
+                    viewModel.onACClick()
+                }
+            ) {
+                Text("AC")
+            }
+            Button(
+                onClick = { viewModel.onPlusMinusClick() }
+            ) {
+                Text("+/-")
+            }
+            Button(
+                onClick = { viewModel.onBackSpaceClick() }
+            ) {
+                Text("←")
+            }
+            ArithmeticButton("÷") {
+                viewModel.onArithmeticClick(Arithmetic.Divide)
+                }
+            }
+        Row {
+            NumberButton("7") { viewModel.onNumberClick(it) }
+            NumberButton("8") { viewModel.onNumberClick(it) }
+            NumberButton("9") { viewModel.onNumberClick(it) }
+            ArithmeticButton("×") {
+                viewModel.onArithmeticClick(Arithmetic.Multiply)
+            }
+        }
+        Row {
+            NumberButton("4") { viewModel.onNumberClick(it) }
+            NumberButton("5") { viewModel.onNumberClick(it) }
+            NumberButton("6") { viewModel.onNumberClick(it) }
+            ArithmeticButton("-") {
+                viewModel.onArithmeticClick(Arithmetic.Subtract)
+            }
+        }
+        Row {
+            NumberButton("1") { viewModel.onNumberClick(it) }
+            NumberButton("2") { viewModel.onNumberClick(it) }
+            NumberButton("3") { viewModel.onNumberClick(it) }
+            ArithmeticButton("+") {
+                viewModel.onArithmeticClick(Arithmetic.Add)
+            }
+        }
+        Row {
+            NumberButton("00") { viewModel.onNumberClick(it) }
+            NumberButton("0") { viewModel.onNumberClick(it) }
+            Button(
+                onClick = { viewModel.onDotClick() }
+            ) {
+                Text(".")
+            }
+            Button(
+                onClick = {
+                    viewModel.onEqualClick()
+                }
+            ) {
+                Text("=")
+            }
+        }
+    }
+}
