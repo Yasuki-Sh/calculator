@@ -15,7 +15,7 @@
 
 ## 工夫した点
 - 計算結果をResult<BigDecimal>で扱い、エラーを型で表現
-- UIはStateFlowをcollectAsState()で観察し、表示ロジックに関与しない
+- UIはStateFlowをcollectAsState()で観察し、計算ロジックに関与しない
 - ユニットテストで計算ロジックの正確性を検証
 
 
